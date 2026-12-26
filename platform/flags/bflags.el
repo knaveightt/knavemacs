@@ -20,3 +20,4 @@
 (setq knavemacs/BFlags--alt-theme nil) ; defines loading of a different theme (really a light theme)
 (setq knavemacs/BFlags--org-roam t) ; defines loading of org-roam
 (setq knavemacs/BFlags--geiser t) ; defines enabling geiser support for emacs (scheme programming)
+(setq knavemacs/BFlags--gpt nil) ; defines enabling gptel support
