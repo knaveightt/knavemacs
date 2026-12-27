@@ -53,6 +53,13 @@
   "Bufname Face"
   :group 'knavemacs/modeline-faces)
 
+;; pdf-tools indicator
+(defface knavemacs/modeline-faces--pdf
+  `((t :foreground ,knavemacs/modeline-colors--text
+  	   ))
+  "PDF-Tools Indicator face"
+  :group 'knavemacs/modeline-faces)
+
 ;; Major mode name
 (defface knavemacs/modeline-faces--major-mode-name
   `((t :foreground ,knavemacs/modeline-colors--text
@@ -161,6 +168,14 @@
   	  (propertize (buffer-name) 'face 'knavemacs/modeline-faces--bufname))
   "Modeline module to provide the buffer name.")
 
+;; modeline module: pdf-tools indicator
+(defvar-local knavemacs/modeline--pdf
+  	'(:eval
+              (when (and knavemacs/BFlags--pdf
+                         (derived-mode-p 'pdf-view-mode))
+                (propertize (format " P%d/%d" (pdf-view-current-page) (pdf-cache-number-of-pages)) 'face 'knavemacs/modeline-faces--pdf)))
+  "Modeline module to provide the buffer name.")
+
 ;; modeline module: major mode name
 (defvar-local knavemacs/modeline--major-mode-name
     '(:eval
@@ -234,6 +249,7 @@
                                          knavemacs/modeline--major-mode-icon
                                          knavemacs/modeline--major-mode-name
   					 knavemacs/modeline--bufname
+  					 knavemacs/modeline--pdf
                                          knavemacs/modeline--modified-indicator
                                          knavemacs/modeline--readonly-indicator
                                          knavemacs/modeline--right-display))
@@ -250,6 +266,7 @@
   		    knavemacs/modeline--modal-indicator
                     " "
   		    knavemacs/modeline--bufname
+                    knavemacs/modeline--pdf
                     knavemacs/modeline--modified-indicator
                     knavemacs/modeline--readonly-indicator
   		    (:eval (knavemacs/modeline-fill-for-alignment))
