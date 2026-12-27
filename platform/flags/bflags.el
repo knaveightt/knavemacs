@@ -21,3 +21,4 @@
 (setq knavemacs/BFlags--org-roam t) ; defines loading of org-roam
 (setq knavemacs/BFlags--geiser t) ; defines enabling geiser support for emacs (scheme programming)
 (setq knavemacs/BFlags--gpt nil) ; defines enabling gptel support
+(setq knavemacs/BFlags--pdf nil) ; defines enabling pdf-tools support
