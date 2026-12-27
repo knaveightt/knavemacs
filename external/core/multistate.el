@@ -337,8 +337,12 @@ START and END define the region in the source buffer."
  
   ;; while motion state is default, however if an editable file is visited
   ;; then enter normal state instead
-  (add-hook 'find-file-hook 'multistate-normal-state)
-  
+  ;; guard against pdf-view-mode which should be in motion state
+  (add-hook 'find-file-hook
+          (lambda ()
+            (unless (derived-mode-p 'pdf-view-mode)
+              (multistate-normal-state))))
+
   :bind
   (:map multistate-emacs-state-map
         ("C-z" . multistate-normal-state))
