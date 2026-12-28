@@ -345,7 +345,7 @@ START and END define the region in the source buffer."
 
   :bind
   (:map multistate-emacs-state-map
-        ("C-z" . multistate-normal-state))
+        ("C-z" . multistate-motion-state))
   (:map multistate-motion-state-map
         ("C-z" . multistate-emacs-state)
         ("C-j" . windmove-down)
@@ -360,7 +360,7 @@ START and END define the region in the source buffer."
         ("K" . knavemacs/multistate-move-top-window)
         ("k" . previous-line))
   (:map multistate-insert-state-map
-        ("C-z" . multistate-emacs-state)
+        ("C-z" . multistate-motion-state)
         ("ESC" . multistate-normal-state))
   (:map multistate-normal-state-map
         ("C-z" . multistate-motion-state)
